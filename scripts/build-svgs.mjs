@@ -107,14 +107,17 @@ const work = [
 ];
 const agents = ['Competitor analyst', 'Impact analyser', 'Test selection', 'Automation writer', 'Bug analyser', 'Pipeline failure analyser'];
 const agentGlyph = 'M16 16H28V28H16ZM22 3V16M22 28V41M3 22H16M28 22H41M19 3H25M19 41H25M3 19V25M41 19V25';
+const morgan = 'Personal assistant for macOS, built in Swift. Maps your day, sets reminders and works with Claude Code.';
+const morganGlyph = 'M22 4A18 18 0 0 1 22 40A18 18 0 0 1 22 4ZM22 4A8 18 0 0 1 22 40A8 18 0 0 1 22 4ZM4 22H40M7 13H37M7 31H37';
 const tile = (t, x, y, w, title, line, glyph) =>
   `<rect x="${x}" y="${y}" width="${w}" height="84" fill="${t.fill}" stroke="${t.line}" stroke-width="1.4"/>` +
   `<path transform="translate(${x + 18} ${y + 20})" d="${glyph}" fill="none" stroke="${t.mark}" stroke-width="1.6"/>` +
   (([first, ...rest]) => text(x + 80, y + (rest.length ? 30 : 37), title, { fill: t.ink, size: 19, weight: 700 }) +
     [first, ...rest].map((l, i) => text(x + 80, y + (rest.length ? 51 : 60) + i * 18, l, { fill: t.soft, size: rest.length ? 13 : 14 })).join(''))(line.split('\n'));
-const workSheet = (t) => sheet(t, 840, 468, 'Work Highlights', `ADLC agents: ${agents.join(', ')}. ` + work.map(([k, l]) => `${k}: ${l.replace('\n', ' ')}`).join(' '),
+const workSheet = (t) => sheet(t, 840, 564, 'Work Highlights', `ADLC agents: ${agents.join(', ')}. Morgan: ${morgan} ` + work.map(([k, l]) => `${k}: ${l.replace('\n', ' ')}`).join(' '),
   text(30, 46, 'Work Highlights', { fill: t.ink, size: 24, weight: 700 }) + tile(t, 30, 66, 780, 'ADLC agents', agents.join(' · '), agentGlyph) +
-  work.map(([title, line, glyph], i) => tile(t, 30 + (i % 2) * 396, 162 + Math.floor(i / 2) * 96, 384, title, line, glyph)).join(''));
+  tile(t, 30, 162, 780, 'Morgan', morgan, morganGlyph) +
+  work.map(([title, line, glyph], i) => tile(t, 30 + (i % 2) * 396, 258 + Math.floor(i / 2) * 96, 384, title, line, glyph)).join(''));
 
 const sectionOnly = (t) => sheet(t, 460, 330, 'The stack as a building section',
   'Floors from top to bottom: frontend, backend, data, testing and build, on a foundation of AWS, Docker and Jenkins.', section(t, 55, 62));

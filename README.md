@@ -11,5 +11,7 @@ I'm an architect who still writes code. I design agentic platforms, split large 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/blueprint/work-dark.svg">
-  <img src="assets/blueprint/work-light.svg" alt="ADLC agents: competitor analyst, impact analyser, test selection, automation writer, bug analyser, pipeline failure analyser. Hawk: Fully managed agentic automation framework. Test runs cut from 22 hrs to 8–10 hrs. Autonomous team: Fully self-managed, autonomous agentic website setup. Works with just a Slack message. Microservices: Dependent modules split into services. Whole-app migration: New framework, Node.js version and build. Web performance: Core Web Vitals scores from 40% to 84%. Developer platform: Release pipelines and a central prompt library." width="100%">
+  <img src="assets/blueprint/work-light.svg" alt="ADLC agents: competitor analyst, impact analyser, test selection, automation writer, bug analyser, pipeline failure analyser. Morgan: Personal assistant for macOS, built in Swift. Maps your day, sets reminders and works with Claude Code. Hawk: Fully managed agentic automation framework. Test runs cut from 22 hrs to 8–10 hrs. Autonomous team: Fully self-managed, autonomous agentic website setup. Works with just a Slack message. Microservices: Dependent modules split into services. Whole-app migration: New framework, Node.js version and build. Web performance: Core Web Vitals scores from 40% to 84%. Developer platform: Release pipelines and a central prompt library." width="100%">
 </picture>
+
+[See Morgan on GitHub](https://github.com/iamaravinds/morgan)
