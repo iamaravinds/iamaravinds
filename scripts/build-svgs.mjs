@@ -96,31 +96,6 @@ ${text(38, 258, 'applications into services.', { fill: t.soft, size: 16 })}
 ${text(38, 304, 'Chennai, India', { fill: t.soft, size: 14 })}
 ${section(t, 452, 66)}`);
 
-const career = (t) => {
-  const X = (year) => 50 + (year - 2016) * 67; // to scale
-  const roles = [
-    { a: 2016.42, b: 2019.17, name: 'TCS', role: 'System Engineer', parts: ['CRM tool', 'SOAP + REST APIs'] },
-    { a: 2019.17, b: 2021.08, name: 'Linarc', role: 'Senior Engineer', parts: ['Project app', 'Live dashboard', 'Messaging'] },
-    { a: 2021.08, b: 2024.17, name: 'Pando', role: 'SDE, then SDE II', parts: ['Order management', 'Tracking', 'Team of 6'] },
-    { a: 2024.17, b: 2027, name: 'SurveySparrow', role: 'Associate Architect', parts: ['Hawk testing platform', 'Autonomous team', 'Microservices', 'App-wide migration'], now: true },
-  ];
-  let s = '', y0 = 222;
-  roles.forEach((r, i) => {
-    const x = X(r.a) + 6, w = X(r.b) - X(r.a) - 12, y = y0 - i * 52, base = 338;
-    s += `<path d="M${X(r.a)} ${y + 62}V${base}" stroke="${t.line}" stroke-width=".8" stroke-dasharray="4 4"/>`;
-    if (i) s += wire(t, `M${x - 34} ${y + 52}V${y + 30}H${x}`, i * .7);
-    s += `<rect x="${x}" y="${y}" width="${w}" height="60" fill="${t.fill}" stroke="${r.now ? t.mark : t.line}" stroke-width="${r.now ? 2.4 : 1.5}"/>`;
-    s += text(x + 12, y + 26, r.name, { fill: t.ink, size: 18, weight: 700 }) + text(x + 12, y + 46, r.role, { fill: t.soft, size: 13 });
-    if (r.now) s += `<circle class="pulse" cx="${x + w - 14}" cy="${y + 14}" r="4.5" fill="${t.mark}"/>`;
-    r.parts.forEach((p, k) => { s += `<path d="M${x + 12} ${y + 60}V${y + 78 + k * 19}h8" fill="none" stroke="${t.line}"/>` + text(x + 26, y + 82.5 + k * 19, p, { fill: t.ink, size: 13 }); });
-  });
-  s += `<path d="M${X(2016)} 344H${X(2027)}" stroke="${t.line}" stroke-width="1.4"/>`;
-  for (let y = 2016; y <= 2026; y++) s += `<path d="M${X(y)} 338V350" stroke="${t.line}"/>` + text(X(y), 367, y, { fill: t.soft, size: 13, anchor: 'middle' });
-  return sheet(t, 840, 384, 'Career as a system diagram',
-    'TCS from 2016, Linarc from 2019, Pando from 2021 and SurveySparrow from 2024 to now, drawn to scale on a timeline.',
-    text(30, 44, 'Career, drawn to scale', { fill: t.ink, size: 22, weight: 700 }) + s);
-};
-
 // Work Highlights: title, one line, and a 44 x 44 outline drawing.
 const work = [
   ['Hawk', 'Fully managed agentic automation framework.\nTest runs cut from 22 hrs to 8–10 hrs.', 'M8 16A16 16 0 0 1 37 17M36 28A16 16 0 0 1 7 27M37 8V17H28M7 36V27H16'],
@@ -144,7 +119,7 @@ const workSheet = (t) => sheet(t, 840, 468, 'Work Highlights', `ADLC agents: ${a
 const sectionOnly = (t) => sheet(t, 460, 330, 'The stack as a building section',
   'Floors from top to bottom: frontend, backend, data, testing and build, on a foundation of AWS, Docker and Jenkins.', section(t, 55, 62));
 
-const drawings = { hero, career, section: sectionOnly, work: workSheet };
+const drawings = { hero, section: sectionOnly, work: workSheet };
 for (const [name, fn] of Object.entries(drawings))
   for (const [mode, t] of Object.entries(themes)) writeFileSync(new URL(`${name}-${mode}.svg`, OUT), fn(t));
 console.log(`Wrote ${Object.keys(drawings).length * 2} files`);
